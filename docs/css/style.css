@@ -46,7 +46,8 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 .ad-side   { width: 300px; min-height: 600px; flex-shrink: 0; }
 .ad-inline { width: 100%; margin: 16px auto; max-width: 728px; }
 @media (max-width: 768px) {
-  .ad-top, .ad-mid { height: 50px; }
+  /* 2026-11: 모바일 고정 높이(50px)+overflow:hidden 은 큰 광고가 배정돼도 잘라 버려 노출 가치가 낮았다 → 높이를 광고에 맡긴다 */
+  .ad-top, .ad-mid { height: auto; overflow: visible; }
   .ad-side { display: none; }
 }
 
