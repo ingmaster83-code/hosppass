@@ -2490,8 +2490,43 @@ LTC_GRADE_COLORS = {
 }
 
 
+# 운영자 정정 요청으로 제외하는 이전 지정(주소·유형코드가 달라 자동 규칙(_drop_superseded)이 못 잡는 경우).
+# 값은 사유. 건강보험공단 목록 API에 폐업 필드가 없어 요청+재지정 이력(같은 시군구·같은 이름의 새 지정)으로 판단.
+LTC_MANUAL_EXCLUDE = {
+    34617000140: "참빛주간보호센터(나주시 노안면 노안로 172) 구 지정 — 2026-07-19 폐업·2026-07-20 신규 개소 정정 요청(2026-11-16 접수), 신규 지정 21217000275",
+}
+
+
+def _drop_superseded(facilities: list, detail_map: dict) -> list:
+    """같은 이름·같은 주소·같은 기관유형(adminPttnCd)에 지정이 둘 이상이고 가장 새 지정일이 2026-01-01 이후면,
+    더 오래된 지정은 폐업·재지정(운영자 변경 등)으로 대체된 것으로 보고 목록에서 뺀다.
+    (국민건강보험공단 목록 API는 폐업 여부 필드가 없어, 재지정 이력으로만 판단한다 — 2026-11 기관 정정 요청 계기)"""
+    groups = defaultdict(list)
+    for it in facilities:
+        d = detail_map.get(str(it["longTermAdminSym"])) or {}
+        addr = (d.get("road_address") or d.get("address") or "").strip()
+        if not addr:
+            continue
+        groups[((it.get("adminNm") or "").strip(), addr, it.get("adminPttnCd"))].append(it)
+    drop = set()
+    for items in groups.values():
+        if len(items) < 2:
+            continue
+        newest = max(int(str(i.get("longTermPeribRgtDt") or 0)[:8] or 0) for i in items)
+        if newest < 20260101:
+            continue
+        for i in items:
+            if int(str(i.get("longTermPeribRgtDt") or 0)[:8] or 0) < newest:
+                drop.add(i["longTermAdminSym"])
+    if drop:
+        print(f"  → 재지정으로 대체된 이전 지정 {len(drop)}개 제외")
+    return [it for it in facilities if it["longTermAdminSym"] not in drop]
+
+
 def generate_ltc_pages(facilities: list, detail_map: dict, grade_map: dict):
     print("[3.13/4] 장기요양기관(요양원) 페이지 생성")
+    facilities = _drop_superseded(facilities, detail_map)
+    facilities = [it for it in facilities if it["longTermAdminSym"] not in LTC_MANUAL_EXCLUDE]
 
     by_region = defaultdict(list)
     for it in facilities:
