@@ -173,6 +173,50 @@ SIDO_NAME_MAP = {
     "390000": "제주",
 }
 
+
+_GUIDES = {
+    "ltc": ("요양원·재가서비스 이용 비용과 지원", [
+        ("본인부담금", "장기요양등급을 받으면 시설급여(요양원)는 비용의 약 20%, 재가급여(방문요양·주야간보호 등)는 약 15%를 본인이 부담하고 나머지는 건강보험공단이 부담합니다. 기초생활수급자는 면제, 저소득층은 감경 제도가 있습니다."),
+        ("따로 내는 비용", "식재료비, 상급침실 이용료, 이·미용비, 기저귀 등은 급여에 포함되지 않아 전액 본인 부담인 경우가 많으니 입소 전 항목별 금액을 확인하세요."),
+        ("비교 기준", "평가등급(A~E), 정원 대비 요양보호사·간호 인력, 시설 환경, 프로그램, 가족의 방문 거리를 함께 비교하세요. 이 페이지의 평가등급은 건보공단 평가 결과입니다."),
+        ("보험 점검", "가입한 치매보험·간병보험·실손의료보험이 요양시설 이용이나 간병비를 보장하는지 약관을 확인해 두면 부담을 줄일 수 있습니다."),
+    ]),
+    "nursing": ("요양병원 입원비·간병비 알아두기", [
+        ("입원비", "요양병원 입원은 건강보험이 적용되어 본인부담률이 일반적으로 약 20%이며, 병원·질환·환자 분류에 따라 달라질 수 있습니다."),
+        ("간병비", "간병인 비용은 건강보험이 적용되지 않는 경우가 많아 전액 본인 부담이며, 1:1 간병과 공동간병의 비용 차이가 큽니다. 입원 전에 간병 방식과 월 예상 비용을 문의하세요."),
+        ("요양원과의 차이", "요양병원은 의료 처치가 필요한 환자가, 요양원은 일상생활 돌봄이 필요한 어르신이 이용합니다. 장기요양등급 여부에 따라 적합한 곳이 다릅니다."),
+        ("보험 점검", "실손의료보험의 입원·간병인 관련 특약 보장 범위와 한도를 확인하세요."),
+    ]),
+    "dementia": ("치매 검진·치료비 지원과 대비", [
+        ("무료 선별검사", "치매안심센터는 만 60세 이상 지역 주민에게 치매 선별검사를 무료로 제공합니다. 이상이 있으면 협약 병원에서 진단검사로 이어집니다."),
+        ("치료비 지원", "소득 기준을 충족하면 치매 치료관리비 등 의료비 지원을 받을 수 있고, 장기요양등급을 받으면 주야간보호·요양시설 비용의 일부를 건강보험에서 부담합니다."),
+        ("실종 예방", "배회 증상이 있다면 센터에서 배회가능 어르신 인식표나 지문 사전등록 안내를 받을 수 있습니다."),
+        ("보험 점검", "가입한 치매보험·간병보험의 진단 기준과 보장 범위를 미리 확인해 두면 좋습니다."),
+    ]),
+    "postpartum": ("산후조리원 비용과 출산 지원 알아두기", [
+        ("이용 요금", "산후조리원 요금은 지역·객실 등급·기간에 따라 편차가 큽니다. 공공산후조리원은 비교적 저렴하지만 예약 경쟁이 있으니 임신 초기에 문의하세요."),
+        ("정부·지자체 지원", "산모·신생아 건강관리(산후도우미) 바우처, 출산 관련 지원금, 지자체별 산후조리 경비 지원 등을 소득·거주지 조건에 따라 받을 수 있습니다."),
+        ("계약 전 확인", "총비용에 포함된 항목과 추가 비용, 계약 해지 시 환불 규정, 감염 관리와 신생아실 간호 인력을 확인하세요."),
+        ("보험 점검", "태아보험·출산 관련 특약 보장 범위와 청구 서류를 미리 확인해 두면 편합니다."),
+    ]),
+    "nonpay": ("비급여 진료비, 실손보험과 비용 확인법", [
+        ("비급여란", "건강보험이 적용되지 않아 병원이 가격을 정하는 진료·검사·치료재료입니다. 같은 항목도 병원마다 금액이 크게 다릅니다."),
+        ("실손보험 청구", "실손의료보험은 가입 시점에 따라 비급여 보장 범위와 자기부담금이 다릅니다. 도수치료·MRI 등은 특약·한도 조건이 있어 청구 전에 보험사 약관을 확인하세요."),
+        ("진료 전 확인", "시술·검사 전에 항목별 금액과 포함 범위를 서면이나 안내문으로 확인하고, 필요하면 진료비 세부내역서를 요청하세요."),
+        ("가격 비교", "이 사이트는 건강보험심사평가원에 보고된 병원별 가격을 보여줍니다. 같은 항목을 여러 병원에서 비교한 뒤 진료 계획을 세우세요."),
+    ]),
+}
+
+
+def guide_box(kind: str) -> str:
+    title, rows = _GUIDES[kind]
+    li = "".join(f'<li style="margin-bottom:6px;"><b>{h}</b> — {b}</li>' for h, b in rows)
+    return (f'<div style="margin-top:32px;padding:24px;background:var(--primary-light);border-radius:var(--radius);font-size:.9rem;line-height:1.8;color:var(--text-secondary);">'
+            f'<h2 style="font-size:1rem;font-weight:700;color:var(--text-primary);margin-bottom:8px;">{title}</h2>'
+            f'<ul style="padding-left:18px;margin:0;">{li}</ul>'
+            f'<p style="margin-top:8px;font-size:.82rem;">※ 제도 요건과 금액은 변경될 수 있으니 국민건강보험공단·보건복지부·해당 기관 안내를 확인하세요.</p></div>')
+
+
 def generate_region_pages(hospitals: list, pharmacies: list):
     print("[1/4] 지역별 페이지 생성")
 
@@ -796,6 +840,7 @@ def _generate_nursing_region_page(sido, sggu, hospitals):
       <div class="facility-list" id="nursingList">{cards}</div>
       <div class="pagination" id="pagination"></div>
       {ad_banner('ad-mid')}
+      {guide_box('nursing')}
       <div style="margin-top:40px;padding:24px;background:var(--primary-light);border-radius:var(--radius);font-size:.9rem;line-height:1.8;color:var(--text-secondary);">
         <h2 style="font-size:1rem;font-weight:700;color:var(--text-primary);margin-bottom:8px;">{esc(sggu)} 요양병원 선택 가이드</h2>
         <p><strong>간호등급</strong>은 간호사 1인당 환자 수 기준으로, 1등급이 최우수입니다. 환자 케어의 질과 직결되므로 반드시 확인하세요.</p>
@@ -1121,6 +1166,7 @@ def _generate_dementia_region_page(sido, sggu, centers):
         <h2 class="section-title">{esc(sggu)} 치매안심센터 지도</h2>
         <div class="map-wrap"><div id="map"></div></div>
       </div>
+      {guide_box('dementia')}
       <div style="margin-top:32px;padding:24px;background:var(--primary-light);border-radius:var(--radius);font-size:.9rem;line-height:1.8;color:var(--text-secondary);">
         <h2 style="font-size:1rem;font-weight:700;color:var(--text-primary);margin-bottom:8px;">치매안심센터란?</h2>
         <p>보건복지부와 지방자치단체가 설치·운영하는 치매 전담 기관으로, 치매 조기검진, 상담, 치매치료관리비 지원, 치매환자 가족 교육, 인지강화 프로그램 등을 무료로 제공합니다.</p>
@@ -1294,6 +1340,7 @@ def _generate_postpartum_region_page(sido, sggu, centers):
     <div class="layout-main">
       <div class="facility-list">{cards}</div>
       {ad_banner('ad-mid')}
+      {guide_box('postpartum')}
       <div style="margin-top:32px;padding:24px;background:var(--primary-light);border-radius:var(--radius);font-size:.9rem;line-height:1.8;color:var(--text-secondary);">
         <h2 style="font-size:1rem;font-weight:700;color:var(--text-primary);margin-bottom:8px;">공공산후조리원이란?</h2>
         <p>지방자치단체가 직접 운영하는 산후조리원으로, 민간 대비 저렴한 비용으로 이용할 수 있습니다. 지역 거주자 우선, 소득 기준 등 자격 조건이 있을 수 있으니 신청 전 해당 지자체에 문의하세요.</p>
@@ -2342,6 +2389,7 @@ def _generate_nonpay_hospital_page(h: dict, items: list, slug: str):
     <div class="layout-main">
       <div class="facility-list">{rows}</div>
       {ad_banner('ad-mid')}
+      {guide_box('nonpay')}
       <div style="margin-top:24px;padding:20px;background:var(--primary-light);border-radius:var(--radius);font-size:.85rem;line-height:1.7;color:var(--text-secondary);">
         💡 본 정보는 건강보험심사평가원에 등록된 비급여 진료비 자료 기준이며, 실제 진료비는 변경될 수 있습니다. 방문 전 반드시 병원에 전화로 확인하세요.
       </div>
@@ -2429,6 +2477,7 @@ def _generate_nonpay_procedure_page(code: str, name: str, rows: list):
     <div class="layout-main">
       <div class="facility-list">{cards}</div>
       {ad_banner('ad-mid')}
+      {guide_box('nonpay')}
       <div style="margin-top:24px;padding:20px;background:var(--primary-light);border-radius:var(--radius);font-size:.85rem;line-height:1.7;color:var(--text-secondary);">
         💡 병원급 이상 의료기관만 비급여 진료비 등록 대상입니다(의원급 제외). 가격은 건강보험심사평가원 등록 기준이며 변경될 수 있으니 방문 전 확인하세요.
       </div>
@@ -2638,6 +2687,7 @@ def _generate_ltc_region_page(sido: str, sggu: str, items: list):
         <h2 class="section-title">{esc(sggu)} 장기요양기관 지도</h2>
         <div class="map-wrap"><div id="map"></div></div>
       </div>
+      {guide_box('ltc')}
       <div style="margin-top:32px;padding:24px;background:var(--primary-light);border-radius:var(--radius);font-size:.9rem;line-height:1.8;color:var(--text-secondary);">
         <h2 style="font-size:1rem;font-weight:700;color:var(--text-primary);margin-bottom:8px;">장기요양기관이란?</h2>
         <p>노인장기요양보험법에 따라 국민건강보험공단으로부터 지정받아 요양보호가 필요한 어르신께 시설급여(요양원)나 재가급여(방문요양·방문목욕 등)를 제공하는 기관입니다. 평가등급은 국민건강보험공단이 3년 주기로 실시하는 정기평가 결과(A~E)이며, 급여종류에 따라 평가 시기가 다를 수 있습니다.</p>
