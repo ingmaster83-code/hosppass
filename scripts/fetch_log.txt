@@ -1,5 +1,0 @@
-새일센터 데이터 수집 시작...
-총 0건 수집 완료
-총 0건 중 0개 저장, 0개 스킵 -> C:\개인\wooahouse\hosppass\data\saeil_centers.json
-좌표 확보: 0/0 (0%)
-지역별: {}
