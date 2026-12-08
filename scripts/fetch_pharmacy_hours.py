@@ -34,7 +34,7 @@ BASE = "https://apis.data.go.kr/B552657/ErmctInsttInfoInqireService/getParmacyFu
 SERVICE_KEY = os.environ.get("DATA_GO_KR_API_KEY") or _need_key()
 PER_PAGE = 1000
 
-DAY_KEYS_KR = ["월", "화", "수", "목", "금", "토", "일"]
+DAY_KEYS_KR = ["월", "화", "수", "목", "금", "토", "일", "공휴일"]
 MAX_MATCH_DIST_M = 150  # 좌표 기준, 같은 약국이면 이 정도 이내로 붙음
 
 

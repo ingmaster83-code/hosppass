@@ -3238,3 +3238,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+    # 약국 전용 페이지와 연결 블록
+    import add_pharmacy_pages
+    add_pharmacy_pages.run()
