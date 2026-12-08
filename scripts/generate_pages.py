@@ -343,7 +343,10 @@ def _facility_card_html(item: dict, is_pharm: bool, root: str = "") -> str:
         hours_row = ""
 
     tel_btn = f'<a href="tel:{esc(item["tel"])}" class="btn-call">📞 {esc(item["tel"])}</a>' if item.get("tel") else ""
-    url_btn = f'<a href="{esc(item["url"])}" target="_blank" rel="noopener" class="btn-call">🌐 홈페이지</a>' if item.get("url") else ""
+    url = str(item.get("url") or "").strip()
+    if url and not url.lower().startswith(("http://", "https://")):
+        url = "http://" + url
+    url_btn = f'<a href="{esc(url)}" target="_blank" rel="noopener" class="btn-call">🌐 홈페이지</a>' if url else ""
     map_btn = (
         f'<a href="{root}map.html?x={item["x"]}&y={item["y"]}&name={quote(str(item.get("name","")))}" '
         f'onclick="openMapPopup(this.href);return false;" rel="noopener" class="btn-call">🗺️ 지도보기</a>'
@@ -3243,3 +3246,5 @@ if __name__ == "__main__":
     add_pharmacy_pages.run()
     import add_ltc_pages
     add_ltc_pages.run()
+    import add_clinic_pages
+    add_clinic_pages.run()
