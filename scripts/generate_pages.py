@@ -3241,3 +3241,5 @@ if __name__ == "__main__":
     # 약국 전용 페이지와 연결 블록
     import add_pharmacy_pages
     add_pharmacy_pages.run()
+    import add_ltc_pages
+    add_ltc_pages.run()
